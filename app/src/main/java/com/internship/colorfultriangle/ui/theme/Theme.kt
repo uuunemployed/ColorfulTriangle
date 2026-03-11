@@ -11,11 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = DiamondPink,
-    secondary = StripGreen,
-    tertiary = StripOrange,
-    background = DiamondDark,
-    surface = DiamondDark,
     onPrimary = Black,
     onSecondary = White,
     onBackground = White,
@@ -23,11 +18,6 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = DiamondPink,
-    secondary = StripGreen,
-    tertiary = StripOrange,
-    background = White,
-    surface = White,
     onPrimary = White,
     onSecondary = Black,
     onBackground = Black,

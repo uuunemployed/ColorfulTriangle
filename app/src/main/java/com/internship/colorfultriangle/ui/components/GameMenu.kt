@@ -15,9 +15,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.internship.colorfultriangle.ui.theme.EchoCoopTheme
 import com.internship.colorfultriangle.ui.theme.MenuBgOverlay
 import com.internship.colorfultriangle.R
+import com.internship.colorfultriangle.ui.theme.ColorfulTriangleTheme
 
 @Composable
 fun GameMenu(
@@ -27,7 +27,8 @@ fun GameMenu(
     onPrimaryClick: () -> Unit,
     secondaryButtonText: String,
     onSecondaryClick: () -> Unit,
-    isTopButton: Boolean = false
+    isTopButton: Boolean = false,
+    isPausedMenu: Boolean = false,
 ) {
     Column(
         modifier = Modifier
@@ -37,73 +38,66 @@ fun GameMenu(
             .padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.weight(0.65f))
+        Spacer(modifier = Modifier.height(65.dp))
 
         Box(modifier = Modifier.fillMaxWidth().height(50.dp)) {
             if (isTopButton) {
-                GameHeaderBox(
-                    modifier = Modifier.size(50.dp),
-                    onClick = onPrimaryClick
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_arrow),
-                        contentDescription = "Exit",
-                        modifier = Modifier.size(width = 33.dp, height = 20.dp),
-                        contentScale = ContentScale.Fit
-                    )
-                }
+                BackButton(
+                    onClick = onPrimaryClick,
+                    modifier = Modifier.align(Alignment.CenterStart).size(50.dp)
+                )
             }
         }
 
-        Spacer(modifier = Modifier.weight(1.9f))
+        Spacer(modifier = Modifier.height(190.dp))
 
         GameText(text = title, fontSize = 70.sp, uppercase = true)
+
 
         Spacer(modifier = Modifier.height(25.dp))
 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(17.dp),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            val buttonWidthFraction = 184f / 412f
-            
-            GameBox(modifier = Modifier.fillMaxWidth(buttonWidthFraction).height(61.dp)) {
-                if (primaryButtonText != null) {
-                    Button(
-                        onClick = onPrimaryClick,
-                        modifier = Modifier.fillMaxSize(),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
-                        elevation = null
-                    ) { GameText(primaryButtonText, fontSize = 24.sp) }
-                } else {
+            if (primaryButtonText != null) {
+                GameButton(
+                    text = primaryButtonText,
+                    onClick = onPrimaryClick,
+                    modifier = Modifier.fillMaxWidth(184f/412f),
+                    type = ButtonType.PURPLE
+                )
+            } else {
+                GameHeaderBox(modifier = Modifier.fillMaxWidth(184f/412f).height(61.dp)) {
                     subtitle?.let { GameText(text = it, fontSize = 24.sp) }
                 }
             }
-            
-            GameBox(modifier = Modifier.fillMaxWidth(buttonWidthFraction).height(61.dp)) {
-                Button(
-                    onClick = onSecondaryClick,
-                    modifier = Modifier.fillMaxSize(),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
-                    elevation = null
-                ) { GameText(secondaryButtonText, fontSize = 24.sp) }
-            }
+
+            GameButton(
+                text = secondaryButtonText,
+                onClick = onSecondaryClick,
+                modifier = Modifier.fillMaxWidth(184f/412f),
+                type = if (isPausedMenu) ButtonType.ORANGE else ButtonType.BLUE
+            )
         }
 
-        Spacer(modifier = Modifier.weight(3.92f))
+        Spacer(modifier = Modifier.weight(1f))
     }
 }
 
-@Preview(showBackground = true, widthDp = 412, heightDp = 800)
+@Preview(showBackground = true, widthDp = 412, heightDp = 917)
 @Composable
 fun GameMenuPreview() {
-    EchoCoopTheme {
+    ColorfulTriangleTheme {
         GameMenu(
             title = "Game Over",
             subtitle = "3",
             onPrimaryClick = {},
             secondaryButtonText = "Play Again",
             onSecondaryClick = { },
+            isTopButton = true,
+            isPausedMenu = false
         )
     }
 }

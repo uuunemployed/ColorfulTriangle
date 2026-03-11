@@ -17,7 +17,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.internship.colorfultriangle.R
-import com.internship.colorfultriangle.ui.theme.EchoCoopTheme
+import com.internship.colorfultriangle.ui.components.ButtonType
+import com.internship.colorfultriangle.ui.components.GameButton
+import com.internship.colorfultriangle.ui.theme.ColorfulTriangleTheme
 
 @Composable
 fun HomeScreen(
@@ -35,9 +37,10 @@ fun HomeScreen(
 
         Column(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Spacer(modifier = Modifier.height(186.dp))
+
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = stringResource(id = R.string.logo),
@@ -49,11 +52,12 @@ fun HomeScreen(
 
             Column(
                 verticalArrangement = Arrangement.spacedBy(29.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth(184f/412f)
             ) {
-                GameMenuButton(stringResource(id = R.string.start), onStartClick)
-                GameMenuButton(stringResource(id = R.string.records).uppercase(), onRecordsClick)
-                GameMenuButton(stringResource(id = R.string.privacy_policy).uppercase(), onPrivacyClick)
+                GameButton(stringResource(id = R.string.start), onClick = onStartClick, type = ButtonType.PURPLE)
+                GameButton(stringResource(id = R.string.records), onClick = onRecordsClick, type = ButtonType.ORANGE)
+                GameButton(stringResource(id = R.string.privacy_policy), onClick = onPrivacyClick, type = ButtonType.BLUE)
             }
         }
     }
@@ -62,7 +66,7 @@ fun HomeScreen(
 @Preview(showBackground = true, widthDp = 412, heightDp = 917)
 @Composable
 fun HomeScreenPreview() {
-    EchoCoopTheme() {
+    ColorfulTriangleTheme {
         HomeScreen(
             onStartClick = {},
             onRecordsClick = {},

@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,9 +22,9 @@ import androidx.compose.ui.unit.sp
 import com.internship.colorfultriangle.ui.components.GameHeaderBox
 import com.internship.colorfultriangle.ui.components.GameMenu
 import com.internship.colorfultriangle.ui.components.GameText
-import com.internship.colorfultriangle.ui.theme.EchoCoopTheme
 import com.internship.colorfultriangle.ui.theme.White
 import com.internship.colorfultriangle.R
+import com.internship.colorfultriangle.ui.theme.ColorfulTriangleTheme
 
 
 private const val TRIANGLE_WIDTH = 162f
@@ -83,36 +84,27 @@ fun GameTopUI(
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
-            Spacer(modifier = Modifier.weight(0.65f))
+            Spacer(modifier = Modifier.weight(0.68f))
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
+                    .padding(start = 25.dp, end = 11.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 GameHeaderBox(
-                    modifier = Modifier.size(50.dp),
+                    modifier = Modifier.size(43.dp),
                     onClick = onPauseClick
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        repeat(2) {
-                            Box(
-                                modifier = Modifier
-                                    .padding(horizontal = 2.dp)
-                                    .size(6.dp, 22.dp)
-                                    .clip(RoundedCornerShape(3.dp))
-                                    .background(White)
-                            )
-                        }
-                    }
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_pause),
+                        contentDescription = "Pause",
+                        modifier = Modifier.size(21.dp, 25.dp),
+                        contentScale = ContentScale.Fit
+                    )
                 }
 
-                Spacer(modifier = Modifier.weight(55f / 412f))
+                Spacer(modifier = Modifier.weight(47f / 412f))
 
                 Row(
                     modifier = Modifier.weight(1f),
@@ -151,36 +143,12 @@ fun GameTopUI(
         }
     }
 }
-@Composable
-fun PauseMenu(onResume: () -> Unit, onExit: () -> Unit) {
-    GameMenu(
-        title = stringResource(id = R.string.pause),
-        primaryButtonText = stringResource(id = R.string.resume),
-        onPrimaryClick = onResume,
-        secondaryButtonText = stringResource(id = R.string.exit),
-        onSecondaryClick = onExit
-    )
-}
 
-@Composable
-fun GameOverMenu(score: Int, resetGame: () -> Unit, onExit: () -> Unit) {
-    GameMenu(
-        title = stringResource(id = R.string.game_over),
-        subtitle = "Score: $score",
-        primaryButtonText = null,
-        onPrimaryClick = onExit,
-        secondaryButtonText = stringResource(id = R.string.play_again),
-        onSecondaryClick = resetGame,
-        isTopButton = true
-    )
-}
 
 @Preview(showBackground = true, widthDp = 412, heightDp = 800)
 @Composable
 fun GameTopUIPreview() {
-    EchoCoopTheme {
-
+    ColorfulTriangleTheme {
             GameTopUI(3, 76) {  }
-
     }
 }

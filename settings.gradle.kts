@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "EchoCoop"
+rootProject.name = "Colorful-Triangle"
 include(":app")
  

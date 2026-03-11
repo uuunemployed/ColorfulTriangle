@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "com.internship.echocoop"
+    namespace = "com.internship.colorfultriangle"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "com.internship.echocoop"
+        applicationId = "com.internship.colorfultriangle"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

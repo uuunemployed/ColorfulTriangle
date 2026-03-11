@@ -14,28 +14,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.internship.colorfultriangle.R
-import com.internship.colorfultriangle.ui.theme.EchoCoopTheme
+import com.internship.colorfultriangle.ui.theme.ColorfulTriangleTheme
 
 @Composable
 fun Header(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(top = 65.dp),
+            .fillMaxWidth(1f),
         contentAlignment = Alignment.Center
     ) {
-        Box(
-            modifier = Modifier.align(Alignment.CenterStart)
-        ) {
-            GameHeaderBox(modifier = Modifier.size(50.dp), onClick = onBack) {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_arrow),
-                    contentDescription = "Back",
-                    modifier = Modifier.size(width = 33.dp, height = 20.dp),
-                    contentScale = ContentScale.Fit
-                )
-            }
-        }
+        BackButton(
+            onClick = onBack,
+            modifier = Modifier.align(Alignment.CenterStart).size(43.dp)
+        )
 
         GameText(
             text = title,
@@ -48,7 +39,7 @@ fun Header(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
 @Preview(showBackground = true, widthDp = 412, heightDp = 800)
 @Composable
 fun HeaderPreview() {
-    EchoCoopTheme {
-        Header (title = "", onBack = {})
+    ColorfulTriangleTheme {
+        Header (title = "Records", onBack = {})
     }
 }

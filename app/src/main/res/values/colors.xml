@@ -1,11 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-
-    <color name="diamond_pink">#F67697</color>
-    <color name="diamond_dark">#242424</color>
-    <color name="progress_border">#803B4E00</color> <color name="strip_green">#4CAF50</color>
-    <color name="strip_orange">#FF9800</color>
-    <color name="strip_pink">#E91E63</color>
 </resources>

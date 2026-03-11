@@ -19,34 +19,23 @@ class GameViewModel(private val repository: Repository) : ViewModel() {
     var isPaused by mutableStateOf(false)
 
     private var isRecordSaved = false
-
     val isPlaying: Boolean get() = !isGameOver && !isPaused
 
-    val currentTopCornerIndex: Int
-        get() = ((rotationAngle.toInt() % 360 + 360) % 360) / 120
-
-    fun togglePause() {
-        if (!isGameOver) isPaused = !isPaused
-    }
-
-    fun pauseGame() {
-        if (!isGameOver) isPaused = true
+    fun getCurrentCorner(): Int {
+        val angle = (rotationAngle.toInt() % 360 + 360) % 360
+        return angle / 120
     }
 
     fun rotate() {
         if (isPlaying) rotationAngle += 120f
     }
 
-    fun handleCollision(stripColorIndex: Int) {
-        if (isGameOver) return
-
-        if (stripColorIndex == currentTopCornerIndex) {
+    fun handleCollision(colorIndex: Int) {
+        if (colorIndex == getCurrentCorner()) {
             score++
         } else {
             lives--
-            if (lives <= 0) {
-                isGameOver = true
-            }
+            if (lives <= 0) isGameOver = true
         }
     }
 
@@ -54,9 +43,7 @@ class GameViewModel(private val repository: Repository) : ViewModel() {
         if (score > 0 && !isRecordSaved) {
             isRecordSaved = true
             viewModelScope.launch(Dispatchers.IO) {
-                repository.saveRecord(
-                    GameRecord(score = score, date = System.currentTimeMillis())
-                )
+                repository.saveRecord(GameRecord(score = score, date = System.currentTimeMillis()))
             }
         }
     }

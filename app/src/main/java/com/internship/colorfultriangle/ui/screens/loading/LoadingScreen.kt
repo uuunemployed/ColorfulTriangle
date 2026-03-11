@@ -1,7 +1,6 @@
 package com.internship.colorfultriangle.ui.screens.loading
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -11,9 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -23,20 +20,19 @@ import com.internship.colorfultriangle.R
 
 @Composable
 fun LoadingScreen(onFinished: () -> Unit) {
-    var progress by remember { mutableFloatStateOf(0f) }
+    var isStarted by remember { mutableStateOf(false) }
+
+    val progress by animateFloatAsState(
+        targetValue = if (isStarted) 1f else 0f,
+        animationSpec = tween(durationMillis = 2000),
+        finishedListener = { onFinished() } 
+    )
 
     LaunchedEffect(Unit) {
-        animate(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = tween(durationMillis = 2000, easing = LinearEasing)
-        ) { value, _ ->
-            progress = value
-        }
-        onFinished()
+        isStarted = true
     }
 
-    Box {
+    Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(id = R.drawable.main_background),
             contentDescription = null,
@@ -46,52 +42,62 @@ fun LoadingScreen(onFinished: () -> Unit) {
 
         Column(
             modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.weight(1.86f))
+            Spacer(modifier = Modifier.weight(2f))
+
             Image(
                 painter = painterResource(id = R.drawable.logo),
-                contentDescription = "Logo",
-                modifier = Modifier.fillMaxWidth(257f/412f),
-                contentScale = ContentScale.FillWidth
+                contentDescription = null,
+                modifier = Modifier.fillMaxWidth(0.6f)
             )
 
-            Spacer(modifier = Modifier.weight(1.76f))
+            Spacer(modifier = Modifier.weight(1.5f))
 
             Box(
                 modifier = Modifier
-                    .fillMaxWidth(199f/412f)
-                    .aspectRatio(199f/23f)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(
-                        brush = Brush.radialGradient(
-                            colors = listOf(DiamondPink, DiamondDark),
-                            center = Offset.Unspecified,
-                            radius = 250f
-                        )
-                    )
-                    .border(1.dp, Black, RoundedCornerShape(18.dp))
+                    .fillMaxWidth(0.5f)
+                    .height(30.dp)
+                    .background(ProgressBarBg, RoundedCornerShape(15.dp))
+                    .border(2.dp, GameBorder, RoundedCornerShape(15.dp)),
+                contentAlignment = Alignment.Center
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(progress)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(DiamondPink)
-                        .border(2.dp, ProgressBorder, RoundedCornerShape(18.dp))
+                val flowers = listOf(
+                    R.drawable.flower_yellow,
+                    R.drawable.flower_pink,
+                    R.drawable.flower_blue,
+                    R.drawable.flower_orange,
+                    R.drawable.flower_purple,
+                    R.drawable.flower_white
                 )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    for (index in flowers.indices) {
+                        val showAt = (index + 1) / 6f
+
+                        Image(
+                            painter = painterResource(id = flowers[index]),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(20.dp)
+                                .alpha(if (progress >= showAt) 1f else 0.3f)
+                        )
+                    }
+                }
             }
 
-            Spacer(modifier = Modifier.weight(2.59f))
+            Spacer(modifier = Modifier.weight(2.5f))
         }
     }
 }
 
-
 @Preview(showBackground = true, widthDp = 412, heightDp = 917)
 @Composable
 fun LoadingScreenPreview() {
-    EchoCoopTheme {
+    ColorfulTriangleTheme {
         LoadingScreen(
             onFinished = {}
         )
